@@ -103,4 +103,5 @@
     <string name="tax_val">R43.50</string>
     <string name="total_val">R333.50</string>
     <string name="remove_item">Remove</string>
+    <string name="app_version">Version 1.0.0 (Stable)</string>
 </resources>
