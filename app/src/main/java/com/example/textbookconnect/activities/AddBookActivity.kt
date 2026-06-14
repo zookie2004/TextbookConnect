@@ -1,23 +1,24 @@
-package com.example.textbookconnect
+package com.example.textbookconnect.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.inputmethod.EditorInfo
-import android.widget.EditText
+import android.widget.Button
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.textbookconnect.R
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-class SearchBooksActivity : AppCompatActivity() {
+class AddBookActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_search_books)
+        setContentView(R.layout.activity_add_book)
         
-        val mainView = findViewById<android.view.View>(android.R.id.content)
+        val mainView = findViewById<android.view.View>(R.id.divider).parent as android.view.View
         ViewCompat.setOnApplyWindowInsetsListener(mainView) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -25,12 +26,20 @@ class SearchBooksActivity : AppCompatActivity() {
         }
 
         setupNavigation()
-        setupSearchLogic()
+        
+        findViewById<Button>(R.id.btn_submit).setOnClickListener {
+            Toast.makeText(this, "Book added successfully!", Toast.LENGTH_SHORT).show()
+            finish()
+        }
+        
+        findViewById<ImageView>(R.id.back_button).setOnClickListener {
+            finish()
+        }
     }
 
     private fun setupNavigation() {
         val navView: BottomNavigationView = findViewById(R.id.bottom_navigation)
-        navView.selectedItemId = R.id.navigation_search
+        navView.selectedItemId = R.id.navigation_add
         navView.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.navigation_home -> {
@@ -43,33 +52,18 @@ class SearchBooksActivity : AppCompatActivity() {
                     finish()
                     true
                 }
-                R.id.navigation_add -> {
-                    startActivity(Intent(this, AddBookActivity::class.java))
+                R.id.navigation_add -> true
+                R.id.navigation_search -> {
+                    startActivity(Intent(this, SearchBooksActivity::class.java))
                     finish()
                     true
                 }
-                R.id.navigation_search -> true
                 R.id.navigation_profile -> {
                     startActivity(Intent(this, ProfileActivity::class.java))
                     finish()
                     true
                 }
                 else -> false
-            }
-        }
-    }
-
-    private fun setupSearchLogic() {
-        val searchBar: EditText = findViewById(R.id.search_bar)
-        searchBar.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
-                val query = searchBar.text.toString()
-                if (query.isNotEmpty()) {
-                    Toast.makeText(this, "Searching for: $query", Toast.LENGTH_SHORT).show()
-                }
-                true
-            } else {
-                false
             }
         }
     }

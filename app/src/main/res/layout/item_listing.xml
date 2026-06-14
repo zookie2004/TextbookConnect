@@ -14,58 +14,49 @@
         android:padding="8dp">
 
         <ImageView
-            android:id="@+id/book_cover"
+            android:id="@+id/iv_book_image"
             android:layout_width="match_parent"
             android:layout_height="180dp"
-            android:background="#EEEEEE"
             android:scaleType="centerCrop"
-            android:src="@drawable/advertising_law"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/logo" />
 
         <TextView
-            android:id="@+id/book_title"
+            android:id="@+id/tv_book_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:ellipsize="end"
-            android:maxLines="1"
-            android:text="@string/book_title_advertising"
-            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-            app:layout_constraintTop_toBottomOf="@+id/book_cover" />
-
-        <TextView
-            android:id="@+id/module_code"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/module_code_prefix"
-            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-            app:layout_constraintEnd_toStartOf="@+id/iv_cart"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/book_title"
-            tools:text="Module Code: PSY…" />
-
-        <TextView
-            android:id="@+id/book_price"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/price_advertising"
-            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-            android:textColor="@color/primaryBlue"
+            android:maxLines="2"
+            android:textColor="@color/black"
+            android:textSize="16sp"
             android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/module_code" />
+            app:layout_constraintTop_toBottomOf="@id/iv_book_image"
+            tools:text="Book Title" />
 
-        <ImageView
-            android:id="@+id/iv_cart"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_explore"
-            app:layout_constraintBottom_toBottomOf="@+id/book_price"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/module_code"
-            app:tint="@color/primaryGreen" />
+        <TextView
+            android:id="@+id/tv_book_author"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#757575"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/tv_book_title"
+            tools:text="Author Name" />
+
+        <TextView
+            android:id="@+id/tv_book_price"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/primaryGreen"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/tv_book_author"
+            tools:text="R 250.00" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </com.google.android.material.card.MaterialCardView>

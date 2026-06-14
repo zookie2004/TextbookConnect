@@ -1,4 +1,4 @@
-package com.example.textbookconnect
+package com.example.textbookconnect.activities
 
 import android.os.Bundle
 import android.widget.Button
@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.textbookconnect.R
 
 class ChatActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,7 +17,7 @@ class ChatActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_chat)
         
-        val mainView = findViewById<android.view.View>(android.R.id.content)
+        val mainView = findViewById<android.view.View>(R.id.divider).parent as android.view.View
         ViewCompat.setOnApplyWindowInsetsListener(mainView) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -28,10 +29,16 @@ class ChatActivity : AppCompatActivity() {
         }
 
         val messageInput: EditText = findViewById(R.id.et_message_input)
-        findViewById<Button>(R.id.btn_send).setOnClickListener {
-            val message = messageInput.text.toString()
-            if (message.isNotEmpty()) {
-                Toast.makeText(this, "Message sent: $message", Toast.LENGTH_SHORT).show()
+        val btnSend: Button = findViewById(R.id.btn_send)
+
+        btnSend.setOnClickListener {
+            val message = messageInput.text.toString().trim()
+            
+            if (message.isEmpty()) {
+                Toast.makeText(this, "Enter message", Toast.LENGTH_SHORT).show()
+            } else {
+                // Requirement: Show "Inquiry Sent" Toast
+                Toast.makeText(this, "Inquiry Sent", Toast.LENGTH_SHORT).show()
                 messageInput.text.clear()
             }
         }
